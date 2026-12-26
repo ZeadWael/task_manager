@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'contact.apps.ContactConfig',
     'tasks.apps.TasksConfig',
     'about.apps.AboutConfig',
     'django.contrib.admin',
