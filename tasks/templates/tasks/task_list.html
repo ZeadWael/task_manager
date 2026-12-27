@@ -1,11 +1,14 @@
 {% extends 'tasks/base.html' %}
 
 {% block content %}
+<a href="{% url 'task_create' %}">+ New task</a>
   <ul>
     {% for task in tasks %}
       <li class="{% if task.completed %}done{% endif %}">
         {{ task.title }}
         {% if task.due_date %}(due {{ task.due_date }}){% endif %}
+        <a href="{% url 'task_update' task.pk %}">Edit</a>
+        <a href="{% url 'task_delete' task.pk %}">Delete</a>
       </li>
     {% empty %}
       <li>No tasks yet.</li>
