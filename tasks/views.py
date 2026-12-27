@@ -1,5 +1,8 @@
-from django.http import HttpResponse
+from django.shortcuts import render
+
+from .models import Task
 
 
 def home(request):
-    return HttpResponse("Welcome to my Task Manager")
+    tasks = Task.objects.order_by('due_date')
+    return render(request, 'tasks/task_list.html', {'tasks': tasks})
